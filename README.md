@@ -2,6 +2,16 @@
 
 Ask `$look Why is Save disabled?` after taking a screenshot. A visual subagent examines the saved image and handles follow-up questions. The main conversation gets the answer and any uncertainty.
 
+## Install for Claude Code
+
+With Node 22.18+ and Swift on macOS, run
+
+```sh
+git clone https://github.com/ashrocket/look-skill.git ~/.claude/skills/look
+```
+
+Start a fresh Claude Code session and try `/look Why is Save disabled?`. The standalone skill and HaiKrew plugin copy share the same configuration. Use a host-supported model or leave model selection on auto.
+
 ## Install for Codex
 
 On macOS with Node 22.18+, Swift and a Codex session that supports subagents, run

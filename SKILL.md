@@ -14,8 +14,7 @@ cannot be removed by this skill; avoid loading it again.
 ## Resolve the request
 
 Resolve the [CLI](runtime/scripts/look.mjs) relative to this skill's directory and
-run it with Node 22.18+. Use absolute paths when passing it to a worker. The same
-helper is available as `haikrew look` in a HaiKrew plugin installation.
+run it with Node 22.18+. Use absolute paths when passing it to a worker. For Claude Code, use `${CLAUDE_SKILL_DIR}/runtime/scripts/look.mjs`. For Codex, use the directory containing this SKILL.md.
 
 Syntax: `look [:modelname] [--location DIR] [--lookback MINUTES] [--file PATH]
 [--model NAME] [--config PATH] [--apple-intelligence auto|off] [-- QUESTION]`.
@@ -42,7 +41,7 @@ silently substituting. For `auto`, choose a suitable inexpensive model from the
 runtime's advertised choices or the existing crew router. Never invent a model
 name or claim a launch occurred from the CLI receipt alone.
 
-- **Codex:** use `collaboration.spawn_agent` with `fork_turns: "none"`. Supply an
+- **Codex:** use `collaboration.spawn_agent` with `fork_turns: "none"`. If using HaiKrew routing, tag the first line `HAIKREW job=visual`. Supply an
   explicit supported model/effort when the runtime permits them. Keep the returned
   agent ID/task name. Send follow-ups with `send_message` while running or
   `followup_task` when idle, using that same agent.

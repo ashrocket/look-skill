@@ -15,7 +15,7 @@ use it too.
 }
 ```
 
-Examples (replace the launcher path with your installation):
+For Claude Code, replace the Codex directory below with the installed Look skill directory. The plugin includes the same runtime.
 
 ```sh
 node ~/.codex/skills/look/runtime/scripts/look.mjs config --location ~/Screenshots --lookback 5
